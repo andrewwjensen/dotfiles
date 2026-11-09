@@ -482,6 +482,14 @@ function st() {
   fi
 }
 
+function t() {
+  # Paste the clipboard into the .token_cloud_{{env}} file, with env defaulting to "devds"
+  local env="${1:-devds}"
+  local token_file="${HOME}/.token_cloud_${env}"
+  pbpaste > "${token_file}"
+  echo "Pasted clipboard into ${token_file}"
+}
+
 function tm() {
   # Display the time, constantly updated in place
   for ((i = 1; ; ++i)); do

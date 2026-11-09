@@ -8,6 +8,7 @@
 		<FileCheckForChangesAutoReload Value="True"/>
 		<NextDiffAfterCopy Value="True"/>
 		<NextDiffLoadFirst Value="True"/>
+		<OpConfirmCopy Value="False"/>
 		<TextRightGutter Value="True"/>
 		<TextSyntaxDiffs Value="True"/>
 		<TextUseOrphanColor Value="True"/>
@@ -15,11 +16,91 @@
 			<Item Value="&#1;">
 				<Windows>
 					<_0>
-						<PosStr Value="61;34;1728;1117;M"/>
+						<PosStr Value="-1518;31;1042;1440;M"/>
 						<Tabs>
 							<_0>
 								<ZOrder Value="0"/>
 							</_0>
+							<_1>
+								<TTextCompareSession>
+									<Rules>
+										<AlignKind Value="alignPatience"/>
+										<Insigs>
+											<_0>
+												<FindText Value="[0-9.]+ *ms"/>
+												<IsRegExp Value="True"/>
+											</_0>
+										</Insigs>
+									</Rules>
+									<Specs>
+										<Left Value="/Users/u203968/IdeaProjects/denali-digital-backend/amplify/backend/function/GatewayConfigDeviceService/src/event-push-mapping-scg.json"/>
+										<Right Value="/Users/u203968/IdeaProjects/denali-digital-backend/amplify/backend/function/GatewayConfigDeviceService/src/event-create-custom-config.json"/>
+									</Specs>
+									<State>
+										<InsigIgnored Value="True"/>
+									</State>
+								</TTextCompareSession>
+								<ZOrder Value="1"/>
+							</_1>
+							<_2>
+								<TTextCompareSession>
+									<Rules>
+										<AlignKind Value="alignPatience"/>
+										<Insigs>
+											<_0>
+												<FindText Value="[0-9.]+ *ms"/>
+												<IsRegExp Value="True"/>
+											</_0>
+										</Insigs>
+									</Rules>
+									<Specs>
+										<Left Value="/Users/u203968/IdeaProjects/denali-digital-backend/amplify/backend/function/GatewayConfigDeviceService/src/event-tis-operations.json"/>
+										<Right Value="/Users/u203968/IdeaProjects/denali-digital-backend/amplify/backend/function/GatewayConfigDeviceService/src/event-POST-tis-operations-prod.json"/>
+									</Specs>
+									<State>
+										<InsigIgnored Value="True"/>
+									</State>
+								</TTextCompareSession>
+								<ZOrder Value="2"/>
+							</_2>
+							<_3>
+								<TDirCompareSession>
+									<Rules>
+										<AutoBuildTopOrphans Value="True"/>
+										<FollowSymLinks Value="True"/>
+									</Rules>
+									<Specs>
+										<Left Value="/private/var/folders/lz/fk600_y15fd3k34r6ll93v1m0000gp/T/git-difftool.uHlp5h/left"/>
+										<Right Value="/private/var/folders/lz/fk600_y15fd3k34r6ll93v1m0000gp/T/git-difftool.uHlp5h/right"/>
+									</Specs>
+									<State>
+										<InsigIgnored Value="True"/>
+									</State>
+								</TDirCompareSession>
+								<ZOrder Value="3"/>
+							</_3>
+							<_4>
+								<TTextCompareSession>
+									<Specs>
+										<Left Value="/private/var/folders/lz/fk600_y15fd3k34r6ll93v1m0000gp/T/git-difftool.uHlp5h/left/amplify/backend/function/denalidigitalbackendCollectedIngestionLayer/lib/python/lib/python3.11/site-packages/collectedData/DynamoClient.py"/>
+										<Right Value="/private/var/folders/lz/fk600_y15fd3k34r6ll93v1m0000gp/T/git-difftool.uHlp5h/right/amplify/backend/function/denalidigitalbackendCollectedIngestionLayer/lib/python/lib/python3.11/site-packages/collectedData/DynamoClient.py"/>
+									</Specs>
+								</TTextCompareSession>
+								<ParentTab Value="3"/>
+								<ParentWindow Value="0"/>
+								<ZOrder Value="5"/>
+							</_4>
+							<_5>
+								<TTextCompareSession>
+									<Specs>
+										<Left Value="/private/var/folders/lz/fk600_y15fd3k34r6ll93v1m0000gp/T/git-difftool.uHlp5h/left/amplify/backend/function/GatewayConfigDeviceService/src/packages/DynamoClient.py"/>
+										<Right Value="/private/var/folders/lz/fk600_y15fd3k34r6ll93v1m0000gp/T/git-difftool.uHlp5h/right/amplify/backend/function/GatewayConfigDeviceService/src/packages/DynamoClient.py"/>
+									</Specs>
+								</TTextCompareSession>
+								<ParentTab Value="3"/>
+								<ParentWindow Value="0"/>
+								<ZOrder Value="4"/>
+							</_5>
 						</Tabs>
 						<ZOrder Value="0"/>
 					</_0>
