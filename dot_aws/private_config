@@ -28,4 +28,6 @@ sso_session = andy-sso
 sso_account_id = 508928318364
 sso_role_name = denali-fullstack-usercontrols
 region = us-east-1
-output = json
+[profile amplify]
+region = us-east-1
+credential_process = aws configure export-credentials --profile devds-architect
