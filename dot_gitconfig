@@ -34,6 +34,8 @@
     side-by-side = true # enable side-by-side view
     line-numbers = true
     grep-file-style = bold purple
+    file-style = bold cyan
+    file-decoration-style = bold cyan ul ol
 [pretty]
 	andy = "%C(auto)%h%d %an %C(cyan)%ad%C(reset) (%C(magenta)%ar%C(reset)) %s"
 [log]
