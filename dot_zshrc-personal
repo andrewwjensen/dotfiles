@@ -244,28 +244,6 @@ function prompt_shell_level() {
   fi
 }
 
-function sso() {
-  unset AWS_ACCESS_KEY_ID
-  unset AWS_SECRET_ACCESS_KEY
-  unset AWS_SESSION_TOKEN
-  unset AWS_SECURITY_TOKEN
-  unset AWS_CREDENTIAL_EXPIRATION
-  if [ -z "${1}" ]; then
-    unset AWS_PROFILE
-    unset AWS_DEFAULT_PROFILE
-    return
-  fi
-
-  export AWS_PROFILE="${1}"
-  export AWS_DEFAULT_PROFILE="${AWS_PROFILE}"
-  if aws sts get-caller-identity >/dev/null; then
-    :
-  else
-    echo "Token refresh failed. Logging in again..."
-    aws sso login
-  fi
-}
-
 function a() {
   # Activate a Python virtual environment
   activate_script_path="./.venv/bin/activate"
@@ -283,14 +261,14 @@ function a() {
   source "$activate_script_path"
 }
 
-# Make sure the function 'd' defined by oh-my-zsh is removed so my own compiled
-# executable that parses and shows dates is used instead.
-unfunction d 2>/dev/null || true
-
 # Convert CR to line feed
 function crlf() {
   tr '\015' '\012'
 }
+
+# Make sure the function 'd' defined by oh-my-zsh is removed so my own compiled
+# executable that parses and shows dates is used instead.
+unfunction d 2>/dev/null || true
 
 function diff() {
   command diff -u "$@" | delta
@@ -304,16 +282,6 @@ function gbc() {
 function gdiff() {
   # Given a git commit hash (default=HEAD), show the diff of that commit
   git diff "${1:-HEAD}^" "${1:-HEAD}"
-}
-
-function listening() {
-  if [ $# -eq 0 ]; then
-    sudo lsof -iTCP -sTCP:LISTEN -n -P
-  elif [ $# -eq 1 ]; then
-    sudo lsof -iTCP -sTCP:LISTEN -n -P | grep -i --color "$1"
-  else
-    echo "Usage: listening [pattern]"
-  fi
 }
 
 function hdl() {
@@ -339,23 +307,13 @@ function lfcr() {
   tr '\012' '\015'
 }
 
-function lg() {
-  if [ -t 0 ]; then
-    # Interactive terminal (file argument provided)
-    pygmentize -g "$1" | less -XRF
+function listening() {
+  if [ $# -eq 0 ]; then
+    sudo lsof -iTCP -sTCP:LISTEN -n -P
+  elif [ $# -eq 1 ]; then
+    sudo lsof -iTCP -sTCP:LISTEN -n -P | grep -i --color "$1"
   else
-    # Piped input (stdin provided)
-    pygmentize -g | less -XRF
-  fi
-}
-
-function lj() {
-  if [ -t 0 ]; then
-    # Interactive terminal (file argument provided)
-    pygmentize -l json "$1" | less -XRF
-  else
-    # Piped input (stdin provided)
-    pygmentize -l json | less -XRF
+    echo "Usage: listening [pattern]"
   fi
 }
 
@@ -394,7 +352,7 @@ populate_db() {
       parsing_models=1
       continue
     fi
-    if (( parsing_models )); then
+    if ((parsing_models)); then
       models+=("$arg")
     else
       envs+=("$arg")
@@ -403,7 +361,7 @@ populate_db() {
 
   [[ ${#envs[@]} -eq 0 ]] && envs=(devds)
 
-  if (( ${#models[@]} == 0 )); then
+  if ((${#models[@]} == 0)); then
     files_to_process=("${model_dir}"/[A-Z]*.py)
   else
     for model_input in "${models[@]}"; do
@@ -426,7 +384,7 @@ populate_db() {
     done
   fi
 
-  if (( ${#files_to_process[@]} == 0 )); then
+  if ((${#files_to_process[@]} == 0)); then
     echo "No model files selected" >&2
     return 1
   fi
@@ -472,6 +430,35 @@ function sleep_until() {
   fi
 }
 
+function profile() {
+  unset AWS_ACCESS_KEY_ID
+  unset AWS_SECRET_ACCESS_KEY
+  unset AWS_SESSION_TOKEN
+  unset AWS_SECURITY_TOKEN
+  unset AWS_CREDENTIAL_EXPIRATION
+  if [ -z "${1}" ]; then
+    echo "Unsetting AWS profile specified"
+    unset AWS_PROFILE
+    unset AWS_DEFAULT_PROFILE
+    return
+  fi
+  export AWS_PROFILE="${1}"
+  export AWS_DEFAULT_PROFILE="${AWS_PROFILE}"
+}
+
+function sso() {
+  profile "${1}"
+  if [ -z "${AWS_PROFILE}" ]; then
+    return
+  fi
+  if aws sts get-caller-identity >/dev/null; then
+    :
+  else
+    echo "Token refresh failed. Logging in again..."
+    aws sso login
+  fi
+}
+
 function st() {
   if [ "$(git rev-parse --is-inside-work-tree 2>/dev/null)" = "true" ]; then
     git status "$@"
@@ -486,7 +473,7 @@ function t() {
   # Paste the clipboard into the .token_cloud_{{env}} file, with env defaulting to "devds"
   local env="${1:-devds}"
   local token_file="${HOME}/.token_cloud_${env}"
-  pbpaste > "${token_file}"
+  pbpaste >"${token_file}"
   echo "Pasted clipboard into ${token_file}"
 }
 
