@@ -2789,10 +2789,6 @@
 	<true/>
 	<key>ToolbeltTools</key>
 	<array>
-		<string>Recent Directories</string>
-		<string>Profiles</string>
-		<string>Command History</string>
-		<string>Captured Output</string>
 		<string>Jobs</string>
 	</array>
 	<key>URLCharacterSet</key>
