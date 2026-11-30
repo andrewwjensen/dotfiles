@@ -7,7 +7,6 @@ sso_session = andy-sso
 sso_account_id = 004819182232
 sso_role_name = denali-fullstack-architect
 region = us-east-1
-credential_process = aws configure export-credentials --profile devds-architect
 [profile devds-usercontrols]
 sso_session = andy-sso
 sso_account_id = 004819182232
@@ -31,3 +30,9 @@ region = us-east-1
 [profile amplify]
 region = us-east-1
 credential_process = aws configure export-credentials --profile devds-architect
+[profile prod]
+region = us-east-1
+credential_process = aws configure export-credentials --profile prod-usercontrols
+[profile dev]
+region = us-east-1
+credential_process = aws configure export-credentials --profile devds-usercontrols
