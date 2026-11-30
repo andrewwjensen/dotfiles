@@ -1,0 +1,21 @@
+#compdef csvlens
+
+_csvlens() {
+  _arguments -s -S \
+    '(-d --delimiter)'{-d,--delimiter}'[Delimiter character or "auto"]:delimiter:(auto "," "\t" ";" "|")' \
+    '(-t --tab-separated)'{-t,--tab-separated}'[Use tab as the delimiter]' \
+    '--no-headers[Do not interpret the first row as headers]' \
+    '--columns[Regex to select columns to display by default]:regex:' \
+    '--filter[Regex to filter rows to display by default]:regex:' \
+    '--find[Regex to find and highlight matches by default]:regex:' \
+    '(-i --ignore-case)'{-i,--ignore-case}'[Ignore case when searching]' \
+    '--echo-column[Print value of this column at selected row on Enter and exit]:column_name:' \
+    '--prompt[Show a custom prompt message in the status bar]:prompt:' \
+    '(--color-columns --colorful)'{--color-columns,--colorful}'[Display each column in a different color]' \
+    '--debug[Show stats for debugging]' \
+    '(-h --help)'{-h,--help}'[Print help]' \
+    '(-V --version)'{-V,--version}'[Print version]' \
+    '*:CSV file:_files -g "*.(csv|tsv|txt|dat)(-.)"'
+}
+
+_csvlens "$@"
