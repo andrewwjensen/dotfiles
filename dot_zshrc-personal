@@ -345,7 +345,7 @@ populate_db() {
   local -a envs models files_to_process
   local parsing_models=0
 
-  model_dir="${HOME}/IdeaProjects/stratus-aws/scripts/model"
+  model_dir="${HOME}/IdeaProjects/stratus-aws/src/tools/database/model"
 
   for arg in "$@"; do
     if [[ "$arg" == -- ]]; then
@@ -398,7 +398,7 @@ populate_db() {
         model="${model%.py}"
         if read -rq "ans?Run populate for env=${env} model=${model}? [y/N] "; then
           echo
-          populate_sqlite_db.py --env="$env" "$model" --drop --force --track-primary-keys
+          populate-sqlite-db --env="$env" "$model" --drop --force --track-primary-keys
         else
           echo
           echo "Skipping $model"
