@@ -1175,12 +1175,41 @@
 			<string></string>
 			<key>Show Offscreen Command line</key>
 			<false/>
+			<key>Show Rich Tab Content</key>
+			<true/>
 			<key>Silence Bell</key>
 			<true/>
 			<key>Smart Cursor Color</key>
 			<true/>
 			<key>Sync Title</key>
 			<false/>
+			<key>Tab Content Layout</key>
+			<array>
+				<dict>
+					<key>id</key>
+					<string>builtin.title</string>
+					<key>size</key>
+					<string>regular</string>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>builtin.directory</string>
+					<key>size</key>
+					<string>small</string>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>builtin.job</string>
+					<key>size</key>
+					<string>small</string>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>builtin.lastCommand</string>
+					<key>size</key>
+					<string>small</string>
+				</dict>
+			</array>
 			<key>Tags</key>
 			<array/>
 			<key>Terminal Type</key>
