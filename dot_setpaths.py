@@ -65,7 +65,7 @@ def set_path():
     add_path(paths, Path('/usr/local/bin'), at_front=True)
     add_path(paths, Path('/opt/homebrew/bin'), at_front=True)
     add_path(paths, home / '.local/bin', at_front=True)
-    add_path(paths, home / 'IdeaProjects/stratus-aws/scripts', at_front=True)
+    add_path(paths, home / 'IdeaProjects/stratus-aws/.venv/bin', at_front=True)
     add_path(paths, home / 'bin/archind', at_front=True)
     add_path(paths, home / 'bin', at_front=True)
     add_path(paths, home / 'unix-environment/bin/archind', at_front=True)
