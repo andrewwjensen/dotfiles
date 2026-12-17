@@ -141,7 +141,7 @@ alias pdd='pushd +0'
 alias pdiff='git diff --no-index --patience'
 alias psa="ps auxww"
 alias psme='psa | grep -v grep | egrep "PID|${USER}"'
-alias s="sso devds-architect"
+alias s="sso"
 alias sa="s; a"
 alias s2n="tr ' ' '\012' | egrep -v '^ *$'"
 alias setpaths='eval $(path_input=${PATH} ppath_input=${PYTHON_PATH} python3 ${HOME}/.setpaths.py)'
@@ -447,7 +447,9 @@ function profile() {
 }
 
 function sso() {
-  profile "${1}"
+  if [ -n "${1}" ] || [ -z "${AWS_PROFILE}" ]; then
+    profile "${1}"
+  fi
   if [ -z "${AWS_PROFILE}" ]; then
     return
   fi
