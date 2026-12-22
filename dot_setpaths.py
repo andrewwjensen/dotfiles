@@ -65,7 +65,6 @@ def set_path():
     add_path(paths, Path('/usr/local/bin'), at_front=True)
     add_path(paths, Path('/opt/homebrew/bin'), at_front=True)
     add_path(paths, home / '.local/bin', at_front=True)
-    add_path(paths, home / 'IdeaProjects/stratus-aws/.venv/bin', at_front=True)
     add_path(paths, home / 'bin/archind', at_front=True)
     add_path(paths, home / 'bin', at_front=True)
     add_path(paths, home / 'unix-environment/bin/archind', at_front=True)
@@ -83,6 +82,10 @@ def set_path():
     add_path(paths, Path('/sbin'))
     add_path(paths, Path('/usr/local/games'))
     add_path(paths, Path('/usr/games'))
+
+    # Add to the end since this is a virtual environment and we want to be sure not to override
+    # the Python interpreter that the user may have set in another virtual environment.
+    add_path(paths, home / 'IdeaProjects/stratus-aws/.venv/bin')
 
     set_path_from_list('PATH', paths)
 
